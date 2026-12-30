@@ -1,8 +1,8 @@
 {
   "name": "大时代 · 资源管理",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "manifest_version": 1,
-  "description": "右侧装备栏可查看队友武器和弹药。手动调整 A、BA、R，轮到自己时恢复。按优先级扣除有标记的攻击所用弹药。",
+  "description": "左下角显示个人行动资源和当前弹药，点击打开管理。右侧装备栏可查看队友武器和弹药。",
   "icon": "https://kexinzhanga.github.io/dashidai-resources/icon.svg",
   "action": {
     "title": "大时代 · 资源管理",

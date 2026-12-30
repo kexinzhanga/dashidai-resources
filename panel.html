@@ -49,4 +49,82 @@ body.drawer #root.gear{width:100%;height:100%;padding:0}
 .gear .gold{flex:1;background:#eac68b;border-color:#edd3a3;color:#241d16;font-weight:600}
 .gear .gold:enabled:hover{color:#100e0b;background:#f7d7a3}
 @media(max-width:290px){.gearBody{padding:0 7px 12px}.gearRow{padding-left:6px;gap:3px}.gearName small{display:block;margin-left:0}}
-</style><body class=""><div id="root"></div><script src="./panel.js?v=020"></script></body></html>
+
+body.hud,html:has(body.hud){height:100%;background:transparent;overflow:hidden}
+body.hud #root.statusBar{padding:0;width:100%;height:100%;max-width:none}
+.statusBar{--brass:#dfbf83;container-type:size;color-scheme:dark}
+.statusBar button.statusFace{position:relative;isolation:isolate;width:100%;height:100%;margin:0;padding:0;text-align:left;overflow:hidden;border:1px solid #947a52;border-radius:13px;background:linear-gradient(180deg,#202433f7,#101521fa 70%,#151722fa);color:#f1ede4;box-shadow:inset 0 0 0 2px #10141de0,inset 0 0 0 3px #b3966033;font:13px/1.1 'Microsoft YaHei UI',system-ui;cursor:pointer}
+.statusFace[hidden]{display:none}
+.statusBar button.statusFace:is(:hover,:focus-visible){outline:0;border-color:#f6d697;box-shadow:inset 0 0 0 2px #10141d,inset 0 0 0 3px #b39660aa,inset 0 0 24px #fae4b014}
+.statusMeters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:63%;padding:0 5px}
+.statusMeter{position:relative;min-width:0;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 2px 2px;--tone:#81e9cb;--aura:#5cebb51e;background:radial-gradient(ellipse at 36% 42%,var(--aura),transparent 70%)}
+.statusMeter:nth-child(2){--tone:#ffcb7f;--aura:#ffb54121}
+.statusMeter:nth-child(3){--tone:#c1abff;--aura:#b79bff20}
+.statusMeter+.statusMeter:before{content:"";position:absolute;inset:8px auto 4px 0;width:1px;background:linear-gradient(transparent,#b79e6b70,transparent)}
+.statusMeter.spent{--tone:#8790a1;--aura:transparent}
+.resourceIcon{display:inline-block;flex:none;vertical-align:middle;width:31px;height:31px;filter:drop-shadow(0 1px 2px #080916)}
+.statusMeter .resourceIcon{color:var(--tone);filter:drop-shadow(0 0 5px var(--aura)) drop-shadow(0 1px 1px #040916)}
+.meterText{display:flex;flex-direction:column;min-width:0;gap:1px}
+.meterText b{font:bold 12px/1 Georgia,serif;letter-spacing:1px;color:var(--tone)}
+.meterValue{font:500 12px/1 Georgia,'Times New Roman',serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.statusMeter strong{display:inline;font:bold 20px/1 Georgia,serif;color:#fff6df;margin:0}
+.meterValue small{font-size:12px;color:#b9baca}
+.spent strong{color:#9aa1b0}
+.meterLine{position:absolute;bottom:4px;left:11%;right:11%;display:flex;gap:4px}
+.meterLine i{flex:1;height:3px;border-radius:2px;background:linear-gradient(to right,var(--tone) var(--fill),#3a4050 var(--fill));box-shadow:0 0 6px var(--aura)}
+.statusAmmo{height:37%;margin:0 15px;display:flex;gap:8px;align-items:center;color:var(--brass);padding-bottom:1px}
+.statusAmmo .resourceIcon{width:18px;height:18px}
+.ammoName{max-width:73%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ede5d4}
+.spacerLine{position:relative;height:1px;flex:1;min-width:5px;background:linear-gradient(to right,#e6ce9438,#e6ce9485,#e6ce9438)}
+.spacerLine:after{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);content:"";height:4px;width:4px;border:1px solid #be9d64;background:#292330;box-shadow:0 0 0 3px #151925}
+.ammoLeft{font:bold 16px Georgia,serif;letter-spacing:.5px;white-space:nowrap}
+.statusAmmo.noAmmo,.noAmmo .ammoName{color:#a2acbf}
+.statusAmmo.out,.out .ammoName{color:#f6a993}
+@container (max-width:275px){
+ .statusMeter{gap:5px}
+ .statusMeter .resourceIcon{width:25px;height:25px}
+ .digits .resourceIcon{width:21px;height:21px}
+ .digits strong{font-size:16px}
+ .digits small{font-size:10px}
+ .statusAmmo{margin:0 11px;gap:6px}
+}
+@container (max-width:222px){
+ .statusMeters{padding:0 3px}
+ .statusMeter{gap:2px}
+ .statusMeter .resourceIcon{width:20px;height:20px}
+ .statusMeter strong{font-size:16px}
+ .statusMeter small{font-size:10px}
+ .digits .resourceIcon{width:16px;height:16px}
+ .digits strong{font-size:14px}
+ .digits small{font-size:9px}
+ .ammoName{font-size:12px}
+ .ammoLeft{font-size:14px}
+}
+@container (max-height:82px){
+ .statusMeter strong{font-size:16px}
+ .statusMeter .resourceIcon{max-width:25px;max-height:25px}
+ .meterText b{font-size:11px}
+ .meterLine{bottom:3px}
+ .meterLine i{height:2px}
+ .statusAmmo .resourceIcon{width:16px;height:16px}
+}
+article .resourceIcon{width:20px;height:20px;margin-right:5px;vertical-align:-3px}
+.hudSetting{display:flex;align-items:center;gap:8px;margin-top:12px;cursor:pointer}
+.hudSetting input{width:16px;height:16px;margin:0;accent-color:#e9c386}
+#demoHud{position:fixed;bottom:16px;left:16px;width:306px;height:94px;filter:drop-shadow(0 6px 12px #0006)}
+#demoGear{z-index:2}
+.gearName .resourceIcon,#stock .resourceIcon,.ammoChoice .resourceIcon{width:17px;height:17px;color:#e2bf82;margin-right:6px;vertical-align:-3px}
+.ammoChoice{display:flex;gap:7px;margin:9px 0}
+.ammoChoice button{display:flex;align-items:center;gap:0;font-size:12px;justify-content:center;min-width:0;width:50%;padding:6px;background:#111623;border:1px solid #343f54;color:#b9c5da}
+.ammoChoice button[aria-pressed=true]{color:#f0d6a4;border-color:#b99763;background:#363031}
+.ammoChoice button[aria-pressed=false] .resourceIcon{color:inherit}
+.statusFace:before,.statusFace:after{content:"";position:absolute;pointer-events:none;width:32px;height:9px;top:3px;background:linear-gradient(135deg,transparent 4px,#d8b470 5px,transparent 6px);opacity:.8}
+.statusFace:before{left:3px}.statusFace:after{right:3px;transform:scaleX(-1)}
+.statusMeter .resourceIcon{padding:2px;background:radial-gradient(closest-side,var(--aura),transparent);border-radius:50%}
+.statusMeter:not(.spent) .resourceIcon{filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 6px color-mix(in srgb,var(--tone),transparent 73%))}
+.meterLine i{clip-path:polygon(0 50%,3px 0,calc(100% - 3px) 0,100% 50%,calc(100% - 3px) 100%,3px 100%);height:4px}
+.statusAmmo{border-top:1px solid #cfb88424;margin-top:2px;padding-bottom:3px}
+.statusAmmo[data-mark=bullet] .resourceIcon{color:#ffb568}
+.statusMeter .meterText b{color:var(--tone)}
+@media(max-width:1120px){#demoHud{position:relative;inset:auto;width:min(306px,96vw);margin:0 auto 12px}}
+</style><body class=""><div id="root"></div><script src="./panel.js?v=021"></script></body></html>
