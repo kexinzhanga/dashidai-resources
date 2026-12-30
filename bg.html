@@ -1,2 +1,52 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大时代 · 资源管理</title><style>*{box-sizing:border-box}body{background:#10141f;color:#efece2;margin:0;font:13px/1.5 'Microsoft YaHei UI',system-ui;color-scheme:dark}#root{padding:15px;max-width:470px;margin:auto}body.demo{padding:4vh 0}body.demo #root{background:#141926;border-radius:15px;border:1px solid #3a4253}header,.row,article div,.limits,.add{display:flex;align-items:center;gap:6px}header{justify-content:space-between;margin-bottom:11px}h1{font:700 18px SimSun,serif;letter-spacing:1px;margin:0}header span,summary,.idx{color:#e1bf80}button,input{font:inherit;border:1px solid #394154;border-radius:7px;padding:6px 9px;background:#242b3b;color:#e4ebf7;min-width:0}button{cursor:pointer;white-space:nowrap}button:disabled{opacity:.33;cursor:auto}button:enabled:hover{border-color:#d2ae6c;color:#ffdda1}input{display:block;width:100%;background:#101520;color:#fff}main{display:grid;gap:7px;grid-template-columns:repeat(3,1fr)}article,section{background:#1b2130;border:1px solid #333b49;padding:10px 8px;border-radius:11px}article{text-align:center;--tone:#71d9be}article:nth-child(2){--tone:#efbe70}article:last-child{--tone:#a99dfe}article b{display:block;font:bold 20px Georgia;color:var(--tone)}article small{color:#b4bed1}strong{display:block;font:bold 25px Georgia;margin:6px 0 9px}em{font:14px Georgia;color:#919eb4}article div{justify-content:center}article button{font-size:18px;line-height:24px;flex:1;padding:3px}.pips{height:5px;gap:3px;margin-top:9px}.pips i{width:100%;height:100%;border-radius:4px;background:#394054}.pips .lit{background:var(--tone);box-shadow:0 0 7px color-mix(in srgb,var(--tone) 35%, transparent)}details{margin:12px 0 19px;padding-bottom:14px;border-bottom:1px solid #333b49}summary{cursor:pointer}.limits,.add,.spend{align-items:end;margin:9px 0}.limits label,.add label{min-width:0;flex-grow:1}.add label+label{max-width:75px}label,p,small{color:#abb7ca}.spend label{display:flex;align-items:center;gap:6px;flex:1}.spend input{max-width:76px}.row b,#linked{flex:1;overflow-wrap:anywhere}.row input{min-width:0}section{margin-top:7px}.priority{border-color:#547975}.priority small{color:#75dcc5}.order{margin:6px 0 0 16px}.order button{padding:1px 8px;font-size:12px}#notice{min-height:18px;color:#e6c48b}#stock{max-height:240px;overflow:auto;scrollbar-width:thin}.add button{color:#241d15;background:#e9c386;font-weight:600}#linked{font-size:12px;color:#bfc9d9}
-</style><body class=""><div id="root"></div><script src="./bg.js"></script></body></html>
+
+body.drawer,html:has(body.drawer){height:100%;background:transparent;overflow:hidden}
+body.drawer #root.gear{width:100%;height:100%;padding:0}
+#demoGear{position:fixed;top:12vh;right:12px;width:44px;height:84px;box-shadow:0 10px 38px #02060ca6;border-radius:13px}
+#demoGear.expanded{width:min(338px,96vw);height:min(520px,83vh);right:min(12px,2vw)}
+@media(max-width:606px){#demoGear:not(.expanded){display:none}}
+.gear{--gold:#edcf95;--line:#353d50;--muted:#abb6cb;--jade:#86e4ce;position:relative;font:13px/1.5 'Microsoft YaHei UI',system-ui;color-scheme:dark}
+.gear.expanded{display:flex;flex-direction:column;border:1px solid #555263;border-radius:14px;background:linear-gradient(147deg,#242737,#131825 45%,#111622);overflow:hidden}
+.gear button,.gear select{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:30px;padding:5px 8px;transition:background .14s,border-color .14s}
+.gear button:enabled:hover{background:#363846;color:#ffe5ad}
+.gear button:focus-visible,.gear input:focus,.gear select:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.gear .gearTab{background:linear-gradient(155deg,#313042,#131827);color:#f2d7a2;border-color:#867150;width:100%;height:100%;border-radius:12px;flex-direction:column;gap:6px}
+.gearTab span{writing-mode:vertical-rl;letter-spacing:3px;font-weight:600}
+.gear svg{display:block;flex-shrink:0}
+.gearTop,.gearHead,.gearHead h2,.whoGear,.gearRow,.gearActions{display:flex;align-items:center;gap:8px}
+.gearTop{color:var(--gold);padding:12px 14px 9px}
+.gearTop>svg{width:21px;height:21px}
+.gearTop h1,.gearHead h2,.gearName{flex:1;min-width:0}
+.gearTop h1{font-size:17px;letter-spacing:2px}
+.gear .smallBtn,.gear .addOne{border:1px solid transparent;background:transparent;color:var(--muted);padding:4px}
+.gear .smallBtn{width:30px}
+.gear .addOne{color:var(--gold)}
+.gear .smallBtn svg,.gear .addOne svg,.gear .wear svg{width:15px;height:15px}
+.whoGear{padding:0 14px 13px;font-size:12px;gap:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+.whoGear select{font:inherit;font-size:13px;color:#f5efdb;background:#121724;border:1px solid #464b60;border-radius:7px;flex:1;min-width:0;height:34px}
+.gearBody{flex:1;min-height:0;padding:2px 13px 20px;overflow:auto;scrollbar-width:thin;scrollbar-color:#4d5264 transparent}
+.gearHead{margin:12px 0 6px}
+.gearHead h2{margin:0;font-size:14px;min-height:30px}
+.gearHead h2 svg{color:var(--gold)}
+.gearHead h2 span{font:13px Georgia;color:var(--muted)}
+.gearRow{padding:7px 6px 7px 12px;gap:5px;background:#1d2332;border:1px solid var(--line);border-radius:9px;margin:5px 0;min-height:47px}
+.gearName,.gearEdit b{overflow-wrap:anywhere}
+.gearName small{display:inline-block;margin-left:8px;color:var(--jade);font-size:11px}
+.gearRow.worn{background:#193032;border-color:#345952}
+.gear .wear{background:transparent;color:#b3bed2;font-size:12px;white-space:nowrap}
+.gear .worn .wear{color:var(--jade);border-color:#467568}
+.gear .countGear{min-width:38px;color:#f1dab0;text-align:center;padding:4px;font:600 15px Georgia;background:transparent;border-color:transparent}
+.gear .stepGear{width:30px;font-size:17px;padding:0}
+.emptyGear{border:1px dashed var(--line);color:var(--muted);text-align:center;padding:16px 6px;border-radius:9px}
+.gearNote:not(:empty){position:absolute;z-index:2;bottom:8px;left:10px;right:10px;text-align:center;background:#342e24;color:var(--gold);padding:9px;border:1px solid #7c6743;border-radius:8px;pointer-events:none}
+.gearShade{position:absolute;inset:0;display:flex;align-items:flex-end;background:#0508119c}
+.gearEdit{width:100%;max-height:100%;overflow-y:auto;padding:14px;background:#1b2030;border-top:1px solid #585566;border-radius:13px 13px 0 0}
+.gearEdit .gearHead{margin:0 0 12px;color:var(--gold)}
+.gearEdit label{display:block;margin:10px 0}
+.gearEdit input{margin-top:4px}
+.gearActions{margin-top:14px;flex-wrap:wrap}
+.gear .danger{color:#f49e9d}
+.gear .gold{flex:1;background:#eac68b;border-color:#edd3a3;color:#241d16;font-weight:600}
+.gear .gold:enabled:hover{color:#100e0b;background:#f7d7a3}
+@media(max-width:290px){.gearBody{padding:0 7px 12px}.gearRow{padding-left:6px;gap:3px}.gearName small{display:block;margin-left:0}}
+</style><body class=""><div id="root"></div><script src="./bg.js?v=020"></script></body></html>
