@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>移动浮窗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:transparent;cursor:grabbing;user-select:none;touch-action:none;width:100vw;height:100vh;overflow:hidden}
+#outline{position:fixed;top:0;left:0;pointer-events:none;background:#17130f85;color:#fceac2;border:1px solid #efc07a;box-shadow:0 1px 10px #0008,inset 0 0 0 2px #1d160a,inset 0 0 0 3px #b9985c99;display:grid;place-items:center;overflow:hidden;font:13px system-ui;letter-spacing:1px}
+#hint{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);background:#191815f2;color:#efdcb8;font:13px system-ui;padding:7px 14px;border-block:1px solid #c89a5b;pointer-events:none}
+</style><body><div id="outline"></div><div id="hint">松开放置　·　Esc 取消</div><script>
+const id=new URL(location.href).searchParams.get('id')
+const box=document.getElementById('outline'),bus=new BroadcastChannel(id||'move-inactive')
+let s,done=false,last
+function paint(p){box.style.transform='translate('+p.x+'px,'+p.y+'px)'}
+function finish(d){if(!done){done=true;bus.postMessage(d)}}
+function move(e,up){
+ last=[e,up];if(!s)return
+ const dx=e.screenX-s.sx,dy=e.screenY-s.sy
+ paint({x:Math.max(5,Math.min(innerWidth-s.bw-5,s.x+dx)),y:Math.max(5,Math.min(innerHeight-s.bh-5,s.y+dy))})
+ if(up||(!e.buttons&&Math.hypot(dx,dy)>5))finish(Math.hypot(dx,dy)<4?{dock:'cancel'}:{dock:'drop',dx,dy})
+}
+bus.onmessage=({data})=>{
+ if(data.start){
+  s=data.start;box.style.width=s.bw+'px';box.style.height=s.bh+'px'
+  box.textContent=s.bw<90?'装备':({equipment:'装备栏',feed:'战斗记录',hud:'行动资源',inspect:'选中角色'})[s.kind]
+  paint(s);if(last)move(...last)
+ }else if(data.point)paint(data.point)
+}
+window.onpointermove=e=>move(e,false)
+window.onpointerup=e=>move(e,true)
+window.onpointercancel=()=>finish({dock:'cancel'})
+window.oncontextmenu=e=>{e.preventDefault();finish({dock:'cancel'})}
+window.onkeydown=e=>{if(e.key==='Escape')finish({dock:'cancel'})}
+bus.postMessage('ready')
+</script></body></html>
