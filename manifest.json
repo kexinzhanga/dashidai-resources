@@ -1,0 +1,15 @@
+{
+  "name": "大时代 · 资源管理",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "description": "手动调整 A、BA、R，轮到自己时恢复。按优先级扣除有标记的攻击所用弹药。",
+  "icon": "https://kexinzhanga.github.io/dashidai-resources/icon.svg",
+  "action": {
+    "title": "大时代 · 资源管理",
+    "icon": "https://kexinzhanga.github.io/dashidai-resources/icon.svg",
+    "popover": "https://kexinzhanga.github.io/dashidai-resources/panel.html",
+    "width": 368,
+    "height": 586
+  },
+  "background_url": "https://kexinzhanga.github.io/dashidai-resources/bg.html"
+}
