@@ -80,6 +80,24 @@ body.drawer #root.gear{width:100%;height:100%;padding:0}
 .gearRow>.gearName{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .gearRow>.gearName svg{width:17px;height:18px}
 .gearRow>.gearName small{margin:0}
+.gear .hand{font-size:12px;width:61px;min-width:61px;height:29px;padding:1px 2px;color:#efd7a3;border:1px solid #695536}
+.gear .weaponTitle{gap:4px;flex-wrap:wrap}
+.gear .weaponTitle .gearName{flex:1 1 67px;min-width:0;overflow-wrap:anywhere}
+.gear [data-card]{cursor:grab}
+.gear .slotPick{display:inline-flex;align-items:center;gap:3px;flex-direction:row;font-size:12px;color:#f3d598;cursor:pointer}
+.gear .slotPick input[type=checkbox]{accent-color:#d8aa6b;width:17px;height:17px;margin:0;padding:0}
+.gear.carrying .weaponRack{outline:1px dashed #d8aa6b;background:#bb87341c}
+.gear.carrying .weaponRack .gearHead{position:sticky;top:0;z-index:2;background:#292219}
+.gear .weaponTitle .wear{padding-inline:5px}
+.gear .tradeTarget{border:1px dashed #968057;text-align:center;color:#dec69e;padding:8px;font:13px "Microsoft Yahei",sans-serif;background:#5a45251a}
+.gear.lootOver .tradeTarget{color:#ffe1a8;background:#67472088;border-color:#ffe197}
+.gear.lootOver .gearBody{outline:1px solid #bd9d61;outline-offset:-2px}
+.gear.tradeReady [data-store]{cursor:grab}
+.gear.grabbing,.gear.grabbing *{cursor:grabbing!important;user-select:none}
+.gear.tradeReady [data-store] .gearName:before,.gear.tradeReady [data-card] .gearName:before{content:'⠿';color:#bfa578;font-size:15px;margin-right:4px;cursor:grab}
+
+
+
 
 body.hud,html:has(body.hud){height:100%;background:transparent;overflow:hidden}
 body.hud #root.statusBar{padding:0;width:100%;height:100%;max-width:none}
@@ -319,4 +337,4 @@ details{margin-bottom:17px}
 }
 #root #limits input:focus{border-color:#d0a061;outline-offset:1px}
 
-</style><body class=""><div id="root"></div><script src="./panel.js?v=037"></script></body></html>
+</style><body class=""><div id="root"></div><script src="./panel.js?v=040"></script></body></html>
