@@ -1,6 +1,6 @@
 {
   "name": "大时代 · 资源管理",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "manifest_version": 1,
   "description": "行动栏和装备栏可拖动锁定，行动左键消耗、右键恢复，点击弹药打开资源管理。按棋子记录行动、武器效果及弹药。DM 可给武器绑定攻击。",
   "icon": "https://kexinzhanga.github.io/dashidai-resources/icon.svg",
